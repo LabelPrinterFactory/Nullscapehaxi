@@ -41,6 +41,7 @@ while task.wait(0.04) do
 	end
 	
 	if Target.Parent == workspace.Deposits then
+		print("WE DIGGIN DEEZ")
 		game.Players.LocalPlayer.Character.Dig.DigOre:FireServer(Target,true)
 	end
 	
@@ -61,6 +62,4 @@ while task.wait(0.04) do
 		end
 	end
 end
-
-
 
