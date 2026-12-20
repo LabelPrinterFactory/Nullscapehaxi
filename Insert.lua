@@ -61,7 +61,13 @@ while task.wait(0.04) do
 				game.Players.LocalPlayer.Character.Dig.DigOre:FireServer(Target,true)
 			end
 		end
-
+		
+		for i,v in pairs(workspace.DroppedItems:GetChildren()) do
+			if v:IsA("BasePart") then
+				game.Players.LocalPlayer.Character:PivotTo(v.CFrame)
+			end
+		end
+		
 		for i,v in pairs(game.Players.LocalPlayer.Resources:GetChildren()) do
 			if v.Value >= 64 then
 				local ItemToDeposit = v.Name
@@ -78,6 +84,9 @@ while task.wait(0.04) do
 				end
 			end
 		end
+		
+		
+		
 	end
 end
 
@@ -100,4 +109,3 @@ game.Players.LocalPlayer.Character.Dig.DigOre:FireServer(workspace.Deposits.Salt
 
 --game.Players.LocalPlayer.Character.Dig.UpdateTerrain:FireServer(Vector3.zero,{Vector3.zero,0.05})
 
-workspace.Terrain:FillBall(game.Players.LocalPlayer.Character.PrimaryPart,8,Enum.Material.Rock)
