@@ -34,7 +34,7 @@ while task.wait(0.04) do
 						if v:FindFirstChild("Log") then
 							v = v:FindFirstChild("Log")
 						else
-							break
+							continue
 						end
 					end
 					local curdist = (game.Players.LocalPlayer.Character.PrimaryPart.Position-v.Position).Magnitude
