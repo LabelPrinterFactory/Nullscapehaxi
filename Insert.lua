@@ -40,11 +40,13 @@ while task.wait(0.04) do
 						end
 					end
 					if Inst ~= nil then
+						
 						local curdist = (game.Players.LocalPlayer.Character.PrimaryPart.Position-Inst.Position).Magnitude
 						if curdist < dist then
 							dist = curdist
 							cur = Inst
 						end
+						
 					end
 				end
 			end
@@ -54,7 +56,7 @@ while task.wait(0.04) do
 		end
 
 		if Target then
-			if Target.Parent == workspace.Deposits then
+			if Target.Parent ~= nil then
 				print("WE DIGGIN DEEZ")
 				game.Players.LocalPlayer.Character.Dig.DigOre:FireServer(Target,true)
 			end
