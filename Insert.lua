@@ -1,3 +1,4 @@
+task.wait(2)
 for i,v in pairs(workspace:GetChildren()) do
 	if v.Name == "NewShip" or v.Name == "ShipTemplate" then
 		if v:WaitForChild("Parts"):FindFirstChild("Round Table") and v:WaitForChild("Parts"):FindFirstChild("Bed") and v:WaitForChild("Parts"):FindFirstChild("Wooden Chair") and v:WaitForChild("Parts"):FindFirstChild("Jar") then
@@ -40,9 +41,11 @@ while task.wait(0.04) do
 		
 	end
 	
-	if Target.Parent == workspace.Deposits then
-		print("WE DIGGIN DEEZ")
-		game.Players.LocalPlayer.Character.Dig.DigOre:FireServer(Target,true)
+	if Target then
+		if Target.Parent == workspace.Deposits then
+			print("WE DIGGIN DEEZ")
+			game.Players.LocalPlayer.Character.Dig.DigOre:FireServer(Target,true)
+		end
 	end
 	
 	for i,v in pairs(game.Players.LocalPlayer.Resources:GetChildren()) do
@@ -63,3 +66,19 @@ while task.wait(0.04) do
 	end
 end
 
+
+
+
+
+
+
+
+
+
+
+
+--[[local Bin = Base:WaitForChild("Parts"):WaitForChild("Bin")
+Bin.Deposit:FireServer(game.Players.LocalPlayer:WaitForChild("Resources").Rock.Name, 1)
+Bin.Withdraw:FireServer(5)
+
+game.Players.LocalPlayer.Character.Dig.DigOre:FireServer(workspace.Deposits.Saltpeter,true)--]]
