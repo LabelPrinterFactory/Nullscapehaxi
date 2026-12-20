@@ -40,10 +40,10 @@ while task.wait(0.04) do
 						end
 					end
 					if Inst ~= nil then
-						local curdist = (game.Players.LocalPlayer.Character.PrimaryPart.Position-v.Position).Magnitude
+						local curdist = (game.Players.LocalPlayer.Character.PrimaryPart.Position-Inst.Position).Magnitude
 						if curdist < dist then
 							dist = curdist
-							cur = v
+							cur = Inst
 						end
 					end
 				end
