@@ -29,7 +29,14 @@ while task.wait(0.04) do
 			local dist = 9000
 			local cur = nil
 			for i,v in pairs(workspace.Deposits:GetChildren()) do
-				if v.Name == "Petroleum" or v.Name == "Coal" or v.Name == "Hematite" or v.Name == "Malachite" then
+				if v.Name == "Petroleum" or v.Name == "Coal" or v.Name == "Hematite" or v.Name == "Malachite" or v.Name == "Kelp" then
+					if v.Name == "Kelp" then
+						if v:FindFirstChild("Log") then
+							v = v:FindFirstChild("Log")
+						else
+							break
+						end
+					end
 					local curdist = (game.Players.LocalPlayer.Character.PrimaryPart.Position-v.Position).Magnitude
 					if curdist < dist then
 						dist = curdist
@@ -84,3 +91,5 @@ Bin.Deposit:FireServer(game.Players.LocalPlayer:WaitForChild("Resources").Rock.N
 Bin.Withdraw:FireServer(5)
 
 game.Players.LocalPlayer.Character.Dig.DigOre:FireServer(workspace.Deposits.Saltpeter,true)--]]
+
+game.Players.LocalPlayer.Character.Dig.UpdateTerrain:FireServer(Vector3.zero,{Vector3.zero,0.05})
