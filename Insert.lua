@@ -1,4 +1,4 @@
-task.wait(2)
+task.wait(1)
 for i,v in pairs(workspace:GetChildren()) do
 	if v.Name == "NewShip" or v.Name == "ShipTemplate" then
 		if v:WaitForChild("Parts"):FindFirstChild("Round Table") and v:WaitForChild("Parts"):FindFirstChild("Bed") and v:WaitForChild("Parts"):FindFirstChild("Wooden Chair") and v:WaitForChild("Parts"):FindFirstChild("Jar") then
@@ -14,50 +14,52 @@ local Target
 
 local Interval = 0
 
-while task.wait(0.02) do
-	if game:GetService("UserInputService"):IsKeyDown(Enum.KeyCode.Equals) then
-		print("byebye!")
-		break
-	end
-	
-	Interval += 1
-	
-	if Interval == 10 then
-		Interval = 0
-		
-		local dist = 9000
-		local cur = nil
-		for i,v in pairs(workspace.Deposits:GetChildren()) do
-			if v.Name == "Petroleum" or v.Name == "Coal" or v.Name == "Hematite" or v.Name == "Malachite" then
-				local curdist = (game.Players.LocalPlayer.Character.PrimaryPart.Position-v.Position).Magnitude
-				if curdist < dist then
-					dist = curdist
-					cur = v
+while task.wait(0.04) do
+	for i=1,3 do
+		if game:GetService("UserInputService"):IsKeyDown(Enum.KeyCode.Equals) then
+			print("byebye!")
+			break
+		end
+
+		Interval += 1
+
+		if Interval == 10 then
+			Interval = 0
+
+			local dist = 9000
+			local cur = nil
+			for i,v in pairs(workspace.Deposits:GetChildren()) do
+				if v.Name == "Petroleum" or v.Name == "Coal" or v.Name == "Hematite" or v.Name == "Malachite" then
+					local curdist = (game.Players.LocalPlayer.Character.PrimaryPart.Position-v.Position).Magnitude
+					if curdist < dist then
+						dist = curdist
+						cur = v
+					end
 				end
 			end
+
+			Target = cur
+
 		end
-		
-		Target = cur
-		
-	end
-	
-	if Target then
-		if Target.Parent == workspace.Deposits then
-			print("WE DIGGIN DEEZ")
-			game.Players.LocalPlayer.Character.Dig.DigOre:FireServer(Target,true)
+
+		if Target then
+			if Target.Parent == workspace.Deposits then
+				print("WE DIGGIN DEEZ")
+				game.Players.LocalPlayer.Character.Dig.DigOre:FireServer(Target,true)
+			end
 		end
-	end
-	
-	for i,v in pairs(game.Players.LocalPlayer.Resources:GetChildren()) do
-		if v.Value >= 64 then
-			local ItemToDeposit = v.Name
-			for i,v in pairs(Base:WaitForChild("Parts"):GetChildren()) do
-				if v.Name == "Bin" then
-					local Capacity = 500
-					if v.UniversalBin.Amount.Value < Capacity then
-						if v.UniversalBin.Resource.Value == ItemToDeposit or v.UniversalBin.Amount.Value == 0 then
-							v.Deposit:FireServer(ItemToDeposit, 100)
-							break
+
+		for i,v in pairs(game.Players.LocalPlayer.Resources:GetChildren()) do
+			if v.Value >= 64 then
+				local ItemToDeposit = v.Name
+				for i,v in pairs(Base:WaitForChild("Parts"):GetChildren()) do
+					if v.Name == "Bin" then
+						local Capacity = 500
+						if v.UniversalBin.Amount.Value < Capacity then
+							if v.UniversalBin.Resource.Value == ItemToDeposit or v.UniversalBin.Amount.Value == 0 then
+								v.Deposit:FireServer(ItemToDeposit, 100)
+								break
+							end
 						end
 					end
 				end
