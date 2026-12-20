@@ -7,8 +7,11 @@ for i,v in pairs(workspace:GetChildren()) do
 end
 local Base = workspace:WaitForChild("Base")
 
+print("START!!!")
+
 while task.wait(0.04) do
 	if game:GetService("UserInputService"):IsKeyDown(Enum.KeyCode.Equals) then
+		print("byebye!")
 		break
 	end
 	for i,v in pairs(game.Players.LocalPlayer.Resources:GetChildren()) do
@@ -20,12 +23,11 @@ while task.wait(0.04) do
 					if v.UniversalBin.Amount.Value < Capacity then
 						if v.UniversalBin.Resource.Value == ItemToDeposit or v.UniversalBin.Amount.Value == 0 then
 							v.Deposit:FireServer(ItemToDeposit, 100)
+							break
 						end
 					end
-					break
 				end
 			end
 		end
 	end
 end
-
