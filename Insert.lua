@@ -15,11 +15,12 @@ local Target
 local Interval = 0
 
 while task.wait(0.04) do
+	if game:GetService("UserInputService"):IsKeyDown(Enum.KeyCode.Equals) then
+		print("byebye!")
+		break
+	end
 	for i=1,3 do
-		if game:GetService("UserInputService"):IsKeyDown(Enum.KeyCode.Equals) then
-			print("byebye!")
-			break
-		end
+
 
 		Interval += 1
 
