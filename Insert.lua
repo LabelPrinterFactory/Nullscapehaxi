@@ -1,7 +1,7 @@
 task.wait(1)
 for i,v in pairs(workspace:GetChildren()) do
 	if v.Name == "NewShip" or v.Name == "ShipTemplate" then
-		if v:WaitForChild("Parts"):FindFirstChild("Round Table") and v:WaitForChild("Parts"):FindFirstChild("Bed") and v:WaitForChild("Parts"):FindFirstChild("Wooden Chair") and v:WaitForChild("Parts"):FindFirstChild("Jar") then
+		if v:WaitForChild("Parts"):FindFirstChild("Bookshelf") and v:WaitForChild("Parts"):FindFirstChild("Cushion") then
 			v.Name = "Base"
 		end
 	end
@@ -30,7 +30,7 @@ while task.wait(0.04) do
 			local dist = 9000
 			local cur = nil
 			for i,v in pairs(workspace.Deposits:GetChildren()) do
-				if v.Name == "Petroleum" or v.Name == "Coal" or v.Name == "Hematite" or v.Name == "Malachite" or v.Name == "Kelp" then
+				if v.Name == "Petroleum" or v.Name == "Coal" or v.Name == "Hematite" or v.Name == "Malachite" then
 					local Inst = v
 					if v.Name == "Kelp" then
 						Inst = nil
@@ -99,3 +99,5 @@ Bin.Withdraw:FireServer(5)
 game.Players.LocalPlayer.Character.Dig.DigOre:FireServer(workspace.Deposits.Saltpeter,true)--]]
 
 --game.Players.LocalPlayer.Character.Dig.UpdateTerrain:FireServer(Vector3.zero,{Vector3.zero,0.05})
+
+workspace.Terrain:FillBall(game.Players.LocalPlayer.Character.PrimaryPart,8,Enum.Material.Rock)
