@@ -9,11 +9,41 @@ local Base = workspace:WaitForChild("Base")
 
 print("START!!!")
 
+local Target
+
+local Interval = 0
+
 while task.wait(0.04) do
 	if game:GetService("UserInputService"):IsKeyDown(Enum.KeyCode.Equals) then
 		print("byebye!")
 		break
 	end
+	
+	Interval += 1
+	
+	if Interval == 10 then
+		Interval = 0
+		
+		local dist = 9000
+		local cur = nil
+		for i,v in pairs(workspace.Deposits:GetChildren()) do
+			if v.Name == "Petroleum" or v.Name == "Coal" or v.Name == "Hematite" or v.Name == "Malachite" then
+				local curdist = (game.Players.LocalPlayer.Character.PrimaryPart.Position-v.Position).Magnitude
+				if curdist < dist then
+					dist = curdist
+					cur = v
+				end
+			end
+		end
+		
+		Target = cur
+		
+	end
+	
+	if Target.Parent == workspace.Deposits then
+		game.Players.LocalPlayer.Character.Dig.DigOre:FireServer(Target,true)
+	end
+	
 	for i,v in pairs(game.Players.LocalPlayer.Resources:GetChildren()) do
 		if v.Value >= 100 then
 			local ItemToDeposit = v.Name
@@ -31,3 +61,6 @@ while task.wait(0.04) do
 		end
 	end
 end
+
+
+
