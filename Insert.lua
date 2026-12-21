@@ -8,6 +8,15 @@ for i,v in pairs(workspace:GetChildren()) do
 end
 local Base = workspace:WaitForChild("Base")
 
+for i,v in pairs(workspace:GetChildren()) do
+	if v.Name == "NewShip" or v.Name == "ShipTemplate" then
+		if v:WaitForChild("Parts"):FindFirstChild("Atlas Rocket Engine") and v:WaitForChild("Parts"):FindFirstChild("Tarmac") then
+			v.Name = "Base"
+		end
+	end
+end
+local Rocket = workspace:WaitForChild("MyRocketShipLOLZZZ")
+
 print("START!!!")
 
 local Target
@@ -65,6 +74,7 @@ while task.wait(0.04) do
 		for i,v in pairs(workspace.DroppedItems:GetChildren()) do
 			if v:IsA("BasePart") then
 				game.Players.LocalPlayer.Character:PivotTo(v.CFrame)
+				task.wait(0.016)
 			end
 		end
 		
