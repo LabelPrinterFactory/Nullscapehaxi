@@ -33,7 +33,7 @@ while task.wait(0.04) do
 			local dist = 9000
 			local cur = nil
 			for i,v in pairs(workspace.Deposits:GetChildren()) do
-				if v.Name == "Saltpeter" or v.Name == "Coal" or v.Name == "Petroleum" then
+				if v.Name == "Saltpeter" or v.Name == "Coal" or v.Name == "Petroleum" or v.Name == "Malachite" or v.Name == "Hematite" then
 					local Inst = v
 					if v.Name == "Saltpeter" then
 						Inst = nil
