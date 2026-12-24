@@ -5,15 +5,6 @@
 task.wait(5)
 local Base = workspace:WaitForChild("Base")
 
-for i,v in pairs(workspace:GetChildren()) do
-	if v.Name == "NewShip" or v.Name == "ShipTemplate" then
-		if v:WaitForChild("Parts"):FindFirstChild("Atlas Rocket Engine") and v:WaitForChild("Parts"):FindFirstChild("Tarmac") then
-			v.Name = "MyRocketShipLOLZZZ"
-		end
-	end
-end
-local Rocket = workspace:WaitForChild("MyRocketShipLOLZZZ")
-
 print("START!!!")
 
 local Target
