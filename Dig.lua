@@ -49,10 +49,10 @@ while task.wait(0.04) do
 							curdist /= 3
 						end
 						if v.Name == "Malachite" then
-							curdist *= 10
+							curdist *= 4
 						end
 						if v.Name == "Hematite" then
-							curdist *= 10
+							curdist *= 4
 						end
 						if curdist < dist and game.Players.LocalPlayer.Resources:FindFirstChild(v.Name).Value < 75 then
 							dist = curdist
