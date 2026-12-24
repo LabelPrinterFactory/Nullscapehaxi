@@ -45,6 +45,9 @@ while task.wait(0.04) do
 					if Inst ~= nil then
 
 						local curdist = (game.Players.LocalPlayer.Character.PrimaryPart.Position-Inst.Position).Magnitude
+						if v.Name == "Saltpeter" then
+							curdist /= 3
+						end
 						if curdist < dist and game.Players.LocalPlayer.Resources:FindFirstChild(v.Name).Value < 75 then
 							dist = curdist
 							cur = Inst
