@@ -2,7 +2,7 @@
 
 
 
-task.wait(1)
+task.wait(5)
 local Base = workspace:WaitForChild("Base")
 
 for i,v in pairs(workspace:GetChildren()) do
@@ -21,17 +21,15 @@ local Interval = 0
 
 local Mouse = game.Players.LocalPlayer:GetMouse()
 
+local MiningPosition = Mouse.Hit.Position
+
 while task.wait(0.04) do
 	if game:GetService("UserInputService"):IsKeyDown(Enum.KeyCode.Equals) then
 		print("byebye!")
 		break
 	end
 	
-	local t2 = {}
-	table.insert(t2,{
-		Mouse.Hit.Position,0.1
-	})
-	game.Players.LocalPlayer.Character.Dig.UpdateTerrain:FireServer(Mouse.Hit.Position)
+	game.Players.LocalPlayer.Character.Dig.UpdateTerrain:FireServer(MiningPosition)
 	
 	for i=1,2 do
 
