@@ -30,7 +30,7 @@ while task.wait(0.04) do
 		if Interval == 10 then
 			Interval = 0
 
-			local dist = 9000
+			local dist = 90000
 			local cur = nil
 			for i,v in pairs(workspace.Deposits:GetChildren()) do
 				if v.Name == "Saltpeter" or v.Name == "Coal" or v.Name == "Petroleum" or v.Name == "Malachite" or v.Name == "Hematite" then
@@ -47,6 +47,12 @@ while task.wait(0.04) do
 						local curdist = (game.Players.LocalPlayer.Character.PrimaryPart.Position-Inst.Position).Magnitude
 						if v.Name == "Saltpeter" then
 							curdist /= 3
+						end
+						if v.Name == "Malachite" then
+							curdist *= 10
+						end
+						if v.Name == "Hematite" then
+							curdist *= 10
 						end
 						if curdist < dist and game.Players.LocalPlayer.Resources:FindFirstChild(v.Name).Value < 75 then
 							dist = curdist
